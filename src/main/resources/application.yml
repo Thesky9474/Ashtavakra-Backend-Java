@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: ashtavakra
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/wisdom}
+      auto-index-creation: false
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER}
+    password: ${SMTP_PASS}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8080
+
+wisdom:
+  jwt:
+    secret: ${JWT_SECRET:verysecretkeyMustBeChangeInProductionUseEnvVar}
+    expiration: 604800000 # 7 days
+  api:
+    python-url: ${WISDOM_API_URL:http://localhost:8000}
+    google-key: ${GOOGLE_API_KEY}
+
+logging:
+  level:
+    root: INFO
